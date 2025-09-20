@@ -1,0 +1,30 @@
+<!doctype html><html lang="fr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ouvrir dans App Cuisine</title>
+<style>
+:root{color-scheme:light dark}body{font-family:system-ui,Segoe UI,Roboto,sans-serif;margin:0;padding:24px}
+.card{max-width:640px;margin:0 auto;padding:20px;border:1px solid #ddd;border-radius:14px}
+h1{margin:0 0 8px;font-size:22px}.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-block;padding:12px 16px;border-radius:10px;border:1px solid #5a67d8;background:#6366f1;color:#fff;text-decoration:none;font-weight:700}
+.ghost{background:transparent;color:#6366f1}.muted{opacity:.75;font-size:14px}code{word-break:break-all}
+</style>
+<div class="card">
+  <h1>Ouvrir dans App Cuisine</h1>
+  <p id="title" class="muted">Si l’app est installée, elle va s’ouvrir.</p>
+  <div class="row">
+    <a id="open" class="btn" href="#">Ouvrir l’app</a>
+    <a id="android" class="btn ghost" target="_blank" rel="noopener">Installer sur Android</a>
+    <a id="ios" class="btn ghost" target="_blank" rel="noopener">Installer sur iPhone</a>
+  </div>
+  <p class="muted">Lien direct : <code id="deeplink"></code></p>
+</div>
+<script>
+  const SCHEME='appcuisine';
+  const ANDROID_STORE='https://play.google.com/store/apps/details?id=com.smarti44.appcuisine';
+  const IOS_STORE='https://apps.apple.com/app/id0000000000';
+  const q=new URLSearchParams(location.search).get('q')||'';
+  const deep=`${SCHEME}://r?q=${q}`;
+  open.href=deep; android.href=ANDROID_STORE; ios.href=IOS_STORE; deeplink.textContent=deep;
+  setTimeout(()=>{ location.href=deep; },300);
+</script>
+</html>
